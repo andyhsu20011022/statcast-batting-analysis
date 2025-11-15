@@ -1,0 +1,24 @@
+from pybaseball import statcast_batter, playerid_lookup, batting_stats
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# 1. 查球員 MLB ID（例：Shohei Ohtani）
+player = playerid_lookup('Ohtani', 'Shohei')
+pid = player['key_mlbam'].iloc[0]
+
+# 2. 抓取 2023 年 Statcast 打擊資料
+data = statcast_batter('2023-03-30', '2023-10-01', pid)
+
+# 3. 計算平均擊球出速與平均發射角
+avg_speed = data['launch_speed'].mean()
+avg_angle = data['launch_angle'].mean()
+
+print(f"Ohtani 2023 平均擊球出速: {avg_speed:.2f} mph")
+print(f"Ohtani 2023 平均發射角: {avg_angle:.2f} 度")
+
+# 4. 繪製擊球出速分佈
+plt.hist(data['launch_speed'].dropna(), bins=30)
+plt.title('擊球出速分佈 - Ohtani 2023')
+plt.xlabel('出速 (mph)')
+plt.ylabel('次數')
+plt.show()
